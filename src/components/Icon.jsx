@@ -11,6 +11,10 @@ import {
   ShieldCheck,
   FileCheck,
   Wrench,
+  Code2,
+  Settings2,
+  Sparkles,
+  Layers,
 } from 'lucide-react';
 
 const iconMap = {
@@ -26,6 +30,10 @@ const iconMap = {
   ShieldCheck,
   FileCheck,
   Wrench,
+  Code2,
+  Settings2,
+  Sparkles,
+  Layers,
 };
 
 // Renders a Lucide icon from its string name stored in siteData.js.

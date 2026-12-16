@@ -10,20 +10,20 @@ function CaseStudy({ project }) {
 
   return (
     <>
-      <section className="bg-slate-950 pb-14 pt-32 lg:pt-40">
+      <section className="bg-[#0F172A] pb-14 pt-32 lg:pt-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-orange-400"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#F07D6B]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all projects
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-orange-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-orange-400">
+            <span className="rounded-full bg-brand-steel/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#9AC0DE]">
               {project.category}
             </span>
-            <span className="rounded-full bg-emerald-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <span className="rounded-full bg-brand-green/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#6EE7A8]">
               {project.outcome}
             </span>
           </div>
@@ -34,7 +34,7 @@ function CaseStudy({ project }) {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16 lg:py-20">
+      <section className="bg-surface-pearl py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SafeImage
             src={project.cover}
@@ -48,62 +48,60 @@ function CaseStudy({ project }) {
             {project.keyMetrics.map((m) => (
               <div
                 key={m.label}
-                className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"
+                className="flex flex-col items-center rounded-2xl border border-surface-border bg-surface-white p-8 text-center shadow-sm"
               >
-                <BarChart3 className="h-5 w-5 text-emerald-500" />
-                <span className="mt-3 bg-gradient-to-r from-orange-500 to-emerald-500 bg-clip-text text-3xl font-bold text-transparent">
-                  {m.value}
-                </span>
-                <span className="mt-1 text-sm font-medium text-slate-600">{m.label}</span>
+                <BarChart3 className="h-5 w-5 text-brand-green" />
+                <span className="mt-3 text-3xl font-bold text-brand-green">{m.value}</span>
+                <span className="mt-1 text-sm font-medium text-surface-charcoal/75">{m.label}</span>
               </div>
             ))}
           </div>
 
           <div className="mt-14 grid gap-10 lg:grid-cols-3">
             <div className="flex flex-col gap-8 lg:col-span-2">
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-10">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-slate-900">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+              <div className="rounded-3xl border border-surface-border bg-surface-white p-8 shadow-sm lg:p-10">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-surface-charcoal">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-steel-light text-brand-steel">
                     <UserRound className="h-5 w-5" />
                   </span>
                   Client Overview
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">{project.clientOverview}</p>
+                <p className="mt-4 text-base leading-relaxed text-surface-charcoal/80">{project.clientOverview}</p>
               </div>
 
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-10">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-slate-900">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-500">
+              <div className="rounded-3xl border border-surface-border bg-surface-white p-8 shadow-sm lg:p-10">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-surface-charcoal">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-coral-light text-brand-coral">
                     <Target className="h-5 w-5" />
                   </span>
                   The Challenge
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">{project.challenge}</p>
+                <p className="mt-4 text-base leading-relaxed text-surface-charcoal/80">{project.challenge}</p>
               </div>
 
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-10">
-                <h2 className="flex items-center gap-3 text-xl font-bold text-slate-900">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
+              <div className="rounded-3xl border border-surface-border bg-surface-white p-8 shadow-sm lg:p-10">
+                <h2 className="flex items-center gap-3 text-xl font-bold text-surface-charcoal">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green-light text-brand-green">
                     <Wrench className="h-5 w-5" />
                   </span>
                   The Solution
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">{project.solution}</p>
+                <p className="mt-4 text-base leading-relaxed text-surface-charcoal/80">{project.solution}</p>
               </div>
             </div>
 
             <aside className="flex flex-col gap-8">
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-                <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+              <div className="rounded-3xl border border-surface-border bg-surface-white p-8 shadow-sm">
+                <h2 className="flex items-center gap-3 text-lg font-bold text-surface-charcoal">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-steel-light text-brand-steel">
                     <Layers className="h-5 w-5" />
                   </span>
                   Tech Stack
                 </h2>
                 <ul className="mt-5 space-y-3">
                   {project.techStack.map((t) => (
-                    <li key={t} className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+                    <li key={t} className="flex items-center gap-2.5 text-sm font-medium text-surface-charcoal/85">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-green-light text-brand-green">
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                       {t}
@@ -112,14 +110,14 @@ function CaseStudy({ project }) {
                 </ul>
               </div>
 
-              <div className="rounded-3xl bg-gradient-to-br from-orange-500 to-emerald-500 p-8 text-white shadow-lg">
+              <div className="rounded-3xl bg-gradient-to-br from-brand-coral to-brand-green p-8 text-white shadow-lg">
                 <h2 className="text-xl font-bold">Have a similar project?</h2>
                 <p className="mt-2 text-sm leading-relaxed text-white/90">
                   Tell us about your goals and we’ll share a roadmap and transparent estimate within 48 hours.
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-orange-600 shadow-md transition-transform duration-200 hover:scale-[1.02]"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-surface-white px-6 py-3 text-sm font-semibold text-brand-coral shadow-md transition-transform duration-200 hover:scale-[1.02] hover:bg-brand-coral-light"
                 >
                   Start Your Project
                   <ArrowRight className="h-4 w-4" />
@@ -132,23 +130,23 @@ function CaseStudy({ project }) {
           <nav className="mt-16 grid gap-4 sm:grid-cols-2" aria-label="Project navigation">
             <Link
               to={`/work/${prev.slug}`}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:border-orange-300 hover:shadow-md"
+              className="group flex flex-col rounded-2xl border border-surface-border bg-surface-white p-6 shadow-sm transition-all duration-200 hover:border-brand-coral/50 hover:shadow-md"
             >
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-steel">
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                 Previous Project
               </span>
-              <span className="mt-2 font-semibold text-slate-900 group-hover:text-orange-600">{prev.title}</span>
+              <span className="mt-2 font-semibold text-surface-charcoal group-hover:text-brand-coral">{prev.title}</span>
             </Link>
             <Link
               to={`/work/${next.slug}`}
-              className="group flex flex-col items-end rounded-2xl border border-slate-200 bg-white p-6 text-right shadow-sm transition-all duration-200 hover:border-emerald-300 hover:shadow-md"
+              className="group flex flex-col items-end rounded-2xl border border-surface-border bg-surface-white p-6 text-right shadow-sm transition-all duration-200 hover:border-brand-green/50 hover:shadow-md"
             >
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-steel">
                 Next Project
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
-              <span className="mt-2 font-semibold text-slate-900 group-hover:text-emerald-600">{next.title}</span>
+              <span className="mt-2 font-semibold text-surface-charcoal group-hover:text-brand-green">{next.title}</span>
             </Link>
           </nav>
         </div>
@@ -163,14 +161,14 @@ export default function CaseStudyPage() {
 
   if (!project) {
     return (
-      <section className="flex min-h-[70vh] flex-col items-center justify-center bg-slate-50 px-4 pt-24 text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Case study not found</h1>
-        <p className="mt-3 max-w-md text-sm text-slate-600">
+      <section className="flex min-h-[70vh] flex-col items-center justify-center bg-surface-pearl px-4 pt-24 text-center">
+        <h1 className="text-3xl font-bold text-surface-charcoal">Case study not found</h1>
+        <p className="mt-3 max-w-md text-sm text-surface-charcoal/75">
           The project you’re looking for doesn’t exist or may have been renamed.
         </p>
         <Link
           to="/work"
-          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-coral px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-coral-hover"
         >
           <ArrowLeft className="h-4 w-4" />
           Browse all projects
