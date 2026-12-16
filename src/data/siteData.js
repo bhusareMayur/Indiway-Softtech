@@ -1,29 +1,35 @@
 // ============================================================================
-// Indiway Softtech — Centralized Site Data
-// Every piece of dummy text, every metric, link, service, project, team member,
-// testimonial, FAQ and image URL lives in THIS file. Update it here and the
-// whole website updates automatically. No React component changes required.
+// indiWAY (The Software Company) — Centralized Site Data
+// Official visiting card details + portfolio/team/testimonial starter data.
 // ============================================================================
 
-export const APP_NAME = import.meta.env.VITE_APP_NAME || 'Indiway Softtech';
-export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'contact@indiwaysofttech.com';
-export const CONTACT_PHONE = import.meta.env.VITE_CONTACT_PHONE || '+91 98765 43210';
-export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919876543210';
+export const APP_NAME = import.meta.env.VITE_APP_NAME || 'indiWAY (The Software Company)';
+export const WEBSITE_URL = import.meta.env.VITE_WEBSITE_URL || 'https://www.indiwaysofttech.com';
+export const WEBSITE_DISPLAY = 'www.indiwaysofttech.com';
+export const CONTACT_PERSON = import.meta.env.VITE_CONTACT_PERSON || 'Mr. Abhijit Chintamani';
+export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'info@indiwaysofttech.com';
+export const CONTACT_PHONE = import.meta.env.VITE_CONTACT_PHONE || '+91 86 00 39 59 37';
+export const SALES_PHONE = import.meta.env.VITE_SALES_PHONE || '+91 92 84 85 86 28';
+export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '918600395937';
 export const FORM_ACCESS_KEY = import.meta.env.VITE_FORM_ACCESS_KEY || '';
 export const GOOGLE_MAPS_EMBED_URL = import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL || '';
 
-export const whatsappLink = (message = "Hi Indiway Softtech! I'd like to discuss a project.") =>
+export const whatsappLink = (message = "Hi indiWAY! I'd like to discuss a software project.") =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-// TODO: REPLACE WITH CLIENT DATA — Brand identity
+// Brand identity
 export const brand = {
   name: APP_NAME,
-  tagline: 'Engineering Software. Delivering Growth.',
+  shortName: 'indiWAY',
+  subtitle: 'The Software Company',
+  website: WEBSITE_URL,
+  websiteDisplay: WEBSITE_DISPLAY,
+  tagline: 'Specialist in Customized Software. Delivering Growth.',
   description:
-    'Indiway Softtech is a full-service IT and software development company helping startups and enterprises design, build and scale world-class digital products — from custom web platforms and mobile apps to ERP systems and cloud infrastructure.',
+    'indiWAY (The Software Company) engineers reliable software development, website development, web & mobile applications, and customized software solutions tailored to your business workflows — headquartered in Ahilyanagar with branches in Pune & Ch. Sambhajinagar.',
 };
 
-// TODO: REPLACE WITH CLIENT DATA — Navigation links
+// Navigation links
 export const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
@@ -32,7 +38,7 @@ export const navLinks = [
   { label: 'Contact', path: '/contact' },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Social links
+// Social links
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/indiway-softtech' },
   { label: 'Twitter', href: 'https://twitter.com/indiwaysofttech' },
@@ -40,7 +46,7 @@ export const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/indiwaysofttech' },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Headline metrics strip
+// Headline metrics strip
 export const metrics = [
   { value: '150+', label: 'Projects Delivered' },
   { value: '8+', label: 'Years Experience' },
@@ -48,7 +54,7 @@ export const metrics = [
   { value: '40+', label: 'Global Clients' },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Image URLs (Unsplash dummies)
+// Image URLs (Unsplash dummies)
 export const images = {
   hero: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
   aboutOffice: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
@@ -68,125 +74,106 @@ export const images = {
   ],
 };
 
-// TODO: REPLACE WITH CLIENT DATA — Core services (6)
+// Core services (5 — matching official visiting card)
 export const services = [
   {
-    slug: 'custom-web-application-development',
+    slug: 'software-development',
+    icon: 'Code2',
+    title: 'Software Development',
+    short: 'End-to-end desktop, cloud, and enterprise software engineered for speed, reliability, and long-term business scale.',
+    overview:
+      'We architect and build robust software products from requirement analysis to production deployment. Our engineering team works in transparent increments backed by automated testing and clean documentation so your software scales cleanly with your business.',
+    deliverables: [
+      'System architecture, database design & technical scoping',
+      'Full-stack enterprise & desktop software engineering',
+      'REST & GraphQL API development and third-party integrations',
+      'Role-based access control, billing & reporting dashboards',
+      'Automated QA testing, CI/CD pipelines & cloud deployment',
+      'Post-launch monitoring, training & SLA-backed support',
+    ],
+    techStack: ['React', 'Node.js', '.NET', 'Python', 'PostgreSQL', 'AWS'],
+    idealClient:
+      'Growing companies and enterprises looking for dependable, maintainable software built by a dedicated engineering partner.',
+  },
+  {
+    slug: 'website-development',
     icon: 'Globe',
-    title: 'Custom Web Application Development',
-    short: 'Scalable, secure and lightning-fast web applications built on modern frameworks — from customer portals to complex SaaS platforms.',
+    title: 'Website Development',
+    short: 'Modern, responsive, SEO-ready corporate websites, landing pages, and e-commerce portals built to convert visitors into customers.',
     overview:
-      'We architect and build tailor-made web applications that fit your business processes exactly. Our teams work in agile sprints, ship in weekly increments and back every release with automated testing, so your platform grows as fast as your ambition.',
+      'Your website is your digital storefront. We design and develop fast, mobile-first websites with clean UI, strong technical SEO, and effortless content management — helping brands stand out and generate qualified leads.',
     deliverables: [
-      'Discovery workshops & technical scoping',
-      'Responsive web app development (React, Next.js, Node.js, Laravel)',
-      'REST & GraphQL API design and integration',
-      'Admin dashboards, analytics & reporting modules',
-      'Automated testing, CI/CD pipelines & deployment',
-      'Post-launch monitoring and 24/7 support',
+      'Responsive mobile-first UI/UX design & prototyping',
+      'High-speed corporate websites & product showcases',
+      'CMS, blog, and dynamic catalog management',
+      'Payment gateway, WhatsApp & CRM lead-capture integration',
+      'Technical SEO, Core Web Vitals & analytics tracking',
+      'SSL security, hosting setup & ongoing maintenance',
     ],
-    techStack: ['React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'AWS'],
+    techStack: ['React', 'Next.js', 'Tailwind CSS', 'WordPress', 'Shopify', 'Cloudflare'],
     idealClient:
-      'Startups and enterprises that have outgrown off-the-shelf tools and need a platform engineered around their exact workflows.',
+      'Businesses, startups, and institutions seeking a credible, high-converting online presence that loads fast on every device.',
   },
   {
-    slug: 'mobile-app-development',
+    slug: 'web-mobile-application',
     icon: 'Smartphone',
-    title: 'Mobile App Development (iOS & Android)',
-    short: 'Native-quality iOS and Android apps — built once with React Native or Flutter, or fully native with Swift and Kotlin.',
+    title: 'Web / Mobile Application',
+    short: 'Interactive SaaS web apps and cross-platform Android & iOS mobile applications crafted for seamless user experiences.',
     overview:
-      'From concept to App Store and Play Store launch, we design and build mobile experiences users love. We obsess over performance, offline resilience and smooth animations, and we handle the entire release pipeline including store approvals.',
+      'From SaaS portals to consumer and field-force mobile apps, we build unified web and mobile applications that users enjoy opening every day. We focus on snappy performance, offline resilience, and clean store deployments.',
     deliverables: [
-      'Product strategy, wireframes & interactive prototypes',
-      'Cross-platform apps with React Native / Flutter',
-      'Fully native Swift (iOS) and Kotlin (Android) builds',
-      'Push notifications, payments & offline sync',
-      'App Store & Google Play submission and optimization',
-      'Crash analytics and version upgrade management',
+      'Product strategy, user flows & interactive wireframes',
+      'Modern single-page & progressive web applications (PWA)',
+      'Cross-platform Android & iOS apps (React Native / Flutter)',
+      'Real-time push notifications, GPS tracking & payments',
+      'Google Play Store & Apple App Store publishing support',
+      'Crash analytics, performance tuning & version upgrades',
     ],
-    techStack: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase', 'GraphQL'],
+    techStack: ['React Native', 'Flutter', 'React', 'TypeScript', 'Firebase', 'Node.js'],
     idealClient:
-      'Product companies and consumer brands that need a polished mobile presence with fast release cycles and measurable engagement.',
+      'Product startups and service organizations needing smooth web dashboards paired with native-feel mobile apps.',
   },
   {
-    slug: 'enterprise-erp-crm-solutions',
-    icon: 'Building2',
-    title: 'Enterprise ERP & CRM Solutions',
-    short: 'Unified ERP and CRM systems that connect sales, inventory, HR and finance — eliminating spreadsheets and siloed data.',
+    slug: 'customized-software',
+    icon: 'Settings2',
+    title: 'Customized Software',
+    short: 'Tailor-made ERP, CRM, billing, inventory, and workflow automation systems designed around your exact operational rules.',
     overview:
-      'We implement and customize ERP and CRM platforms that give leadership a single source of truth. Whether extending a platform like Odoo, Zoho or Dynamics, or building a bespoke system, we map your processes first and configure the software second.',
+      'Off-the-shelf tools force you to change how you work. We build customized software that fits your exact processes — connecting sales, inventory, accounts, HR, and management reporting into one unified, spreadsheet-free system.',
     deliverables: [
-      'Business process mapping & system blueprinting',
-      'ERP modules: inventory, procurement, HR, payroll, finance',
-      'CRM setup: lead pipelines, automation & sales analytics',
-      'Data migration from legacy systems and spreadsheets',
-      'Role-based dashboards for management reporting',
-      'On-site and remote user training with SOP documentation',
+      'On-site / remote business process study & blueprinting',
+      'Custom ERP, CRM, inventory, GST billing & HR modules',
+      'Legacy spreadsheet & software data migration',
+      'Multi-branch synchronization & real-time MIS dashboards',
+      'Staff training, SOP documentation & user onboarding',
+      'Flexible module expansion as operations grow',
     ],
-    techStack: ['Odoo', 'Zoho', 'Dynamics 365', 'MySQL', 'Redis', 'Power BI'],
+    techStack: ['Laravel', 'React', 'Node.js', 'MySQL', 'PostgreSQL', 'Power BI'],
     idealClient:
-      'Manufacturers, distributors and service companies with growing teams that need standardized, auditable operations.',
+      'Manufacturers, distributors, healthcare clinics, institutes, and SMEs ready to eliminate manual registers and disconnected spreadsheets.',
   },
   {
-    slug: 'e-commerce-platform-development',
-    icon: 'ShoppingCart',
-    title: 'E-Commerce Platform Development',
-    short: 'High-conversion online stores and B2B ordering portals with secure payments, live inventory and 3PL integrations.',
+    slug: 'specialist-in-customized-software',
+    icon: 'Sparkles',
+    title: 'Specialist in Customized Software',
+    short: 'Domain-deep custom software consulting, legacy modernization, and bespoke automation for complex, high-stakes business workflows.',
     overview:
-      'We build e-commerce experiences engineered for conversion and scale. From Shopify and WooCommerce storefronts to fully custom headless commerce, we optimize every step of the funnel — page speed, product discovery, checkout and retention.',
+      'As a specialist in customized software, indiWAY tackles the unique operational challenges that standard packages simply cannot solve. Whether modernizing legacy desktop software, integrating barcode/IoT hardware, or building multi-branch enterprise platforms, we engineer software around your competitive edge.',
     deliverables: [
-      'Storefront design focused on conversion rate optimization',
-      'Shopify, WooCommerce or headless (MERN) builds',
-      'Payment gateway, GST invoicing & tax integrations',
-      'Inventory sync across warehouse, marketplace and store',
-      'Shipping, 3PL and courier aggregation integrations',
-      'Abandoned-cart automation, coupons and loyalty modules',
+      'Deep-dive workflow audit & bespoke solution architecture',
+      'Legacy software modernization & cloud migration',
+      'Hardware, barcode, biometric & accounting (Tally) integrations',
+      'Custom approval engines, compliance logs & audit trails',
+      'Dedicated engineering squad & priority SLA support',
+      '100% source code & IP ownership with zero vendor lock-in',
     ],
-    techStack: ['Shopify', 'WooCommerce', 'React', 'Node.js', 'Stripe', 'Razorpay'],
+    techStack: ['TypeScript', 'Python', '.NET', 'Docker', 'PostgreSQL', 'Redis'],
     idealClient:
-      'Retail and D2C brands scaling online sales, and B2B wholesalers digitizing repeat ordering.',
-  },
-  {
-    slug: 'ui-ux-product-design',
-    icon: 'PenTool',
-    title: 'UI/UX Product Design',
-    short: 'Research-driven interface design that turns complex flows into intuitive journeys — wireframes to pixel-perfect design systems.',
-    overview:
-      'Great software starts with understanding users. Our design team runs discovery interviews, maps journeys, prototypes in Figma and validates with real users before a single line of code is written — reducing rework and increasing adoption.',
-    deliverables: [
-      'User research, personas & journey mapping',
-      'Information architecture and low/high-fidelity wireframes',
-      'Interactive Figma prototypes for stakeholder sign-off',
-      'Complete UI kit, design system & style guide',
-      'Usability testing and iteration reports',
-      'Developer handoff with tokens and specifications',
-    ],
-    techStack: ['Figma', 'Adobe XD', 'Framer', 'Maze', 'Zeplin', 'Storybook'],
-    idealClient:
-      'Founders and product owners who want to de-risk development investment by validating design before building.',
-  },
-  {
-    slug: 'cloud-devops-digital-growth',
-    icon: 'Cloud',
-    title: 'Cloud DevOps & Digital Growth',
-    short: 'Cloud migration, CI/CD automation, infrastructure as code, and technical SEO/ASO that keeps products fast and findable.',
-    overview:
-      'We keep your product online, fast and evolving. Our DevOps engineers containerize workloads, automate deployments and monitor everything, while our growth team improves search rankings, page speed and conversion analytics.',
-    deliverables: [
-      'Cloud architecture & migration (AWS, Azure, GCP)',
-      'Docker/Kubernetes containerization & orchestration',
-      'CI/CD pipelines with zero-downtime deployments',
-      'Infrastructure as code with Terraform',
-      'Monitoring, logging & alerting (24/7 uptime)',
-      'Technical SEO, Core Web Vitals & analytics setup',
-    ],
-    techStack: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions'],
-    idealClient:
-      'Teams with live products that need reliability, faster release cycles and predictable cloud costs.',
+      'Organizations with specialized industry workflows that demand a custom-engineered, audit-ready platform built to last.',
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Portfolio projects & case studies
+// Portfolio projects & case studies (dummy data preserved)
 export const projects = [
   {
     slug: 'finlytics-saas-analytics-platform',
@@ -324,7 +311,7 @@ export const projectCategories = [
   { label: 'E-Commerce', key: 'ecommerce' },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Delivery process steps
+// Delivery process steps
 export const processSteps = [
   {
     number: '01',
@@ -352,11 +339,11 @@ export const processSteps = [
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Client testimonials
+// Client testimonials (dummy data preserved)
 export const testimonials = [
   {
     quote:
-      'Indiway Softtech rebuilt our analytics platform in four months and it has been flawless since launch. Their sprint demos kept our stakeholders confident the entire way through.',
+      'indiWAY rebuilt our analytics platform in four months and it has been flawless since launch. Their sprint demos kept our stakeholders confident the entire way through.',
     name: 'Rohit Deshmukh',
     role: 'Co-Founder & CTO',
     company: 'Finlytics',
@@ -365,7 +352,7 @@ export const testimonials = [
   },
   {
     quote:
-      'The ERP rollout changed how we run every plant. What used to take weeks of reconciliation now takes minutes, and their team trained our staff patiently until adoption was complete.',
+      'The customized ERP rollout changed how we run every plant. What used to take weeks of reconciliation now takes minutes, and their team trained our staff patiently until adoption was complete.',
     name: 'Ananya Kulkarni',
     role: 'Managing Director',
     company: 'Vantage Industries',
@@ -383,14 +370,14 @@ export const testimonials = [
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — About page: story, mission, vision, differentiators
+// About page: story, mission, vision, differentiators
 export const about = {
   story:
-    'Founded in Pune in 2018, Indiway Softtech began as a three-person team with one conviction: great software should be measured by the business outcomes it creates, not the lines of code it contains. Today we are a 45-person company delivering web platforms, mobile apps, ERP systems and cloud solutions for clients across India, the Middle East, Europe and North America.',
+    'Headquartered in Ahilyanagar with branches in Pune and Ch. Sambhajinagar, indiWAY (The Software Company) was founded with one conviction: great software should be measured by the business outcomes it creates, not the lines of code it contains. Today we specialize in customized software, web and mobile applications, and full-cycle software and website development for growing businesses across India and beyond.',
   mission:
-    'To engineer reliable, scalable software that turns our clients’ boldest ideas into measurable business growth — delivered on time, on budget and with complete transparency.',
+    'To engineer reliable, customized software that turns our clients’ boldest ideas into measurable business growth — delivered on time, on budget and with complete transparency.',
   vision:
-    'To be the most trusted technology partner for growing businesses worldwide, known for quality craftsmanship, honest communication and long-term relationships.',
+    'To be the most trusted technology partner and specialist in customized software for growing businesses, known for quality craftsmanship, honest communication and long-term relationships.',
   differentiators: [
     {
       icon: 'Target',
@@ -419,12 +406,12 @@ export const about = {
   ],
 };
 
-// TODO: REPLACE WITH CLIENT DATA — Leadership & core team
+// Leadership & core team (dummy portraits preserved)
 export const team = [
   {
-    name: 'Sagar Indi',
-    role: 'Founder & CEO',
-    bio: 'Two decades across product engineering and IT services; leads strategy and key client partnerships.',
+    name: 'Abhijit Chintamani',
+    role: 'Founder & Lead Consultant',
+    bio: 'Leads client partnerships, customized software architecture, and strategic delivery across Ahilyanagar, Pune & Ch. Sambhajinagar.',
     avatar: images.portraits[0],
     linkedin: 'https://www.linkedin.com/',
   },
@@ -451,7 +438,7 @@ export const team = [
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Engagement models
+// Engagement models
 export const engagementModels = [
   {
     icon: 'FileCheck',
@@ -476,12 +463,12 @@ export const engagementModels = [
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — FAQ (services page accordion)
+// FAQ (services page accordion)
 export const faqs = [
   {
     question: 'How long does a typical project take?',
     answer:
-      'A corporate website or MVP usually ships in 4–8 weeks. Full-scale web or mobile products typically run 3–6 months depending on complexity. After a free discovery call we give you a detailed, milestone-based timeline in writing — and we hit it.',
+      'A corporate website or MVP usually ships in 4–8 weeks. Customized software and full-scale web or mobile products typically run 2–6 months depending on complexity. After a free discovery call we give you a detailed, milestone-based timeline in writing — and we hit it.',
   },
   {
     question: 'How is pricing structured?',
@@ -496,7 +483,7 @@ export const faqs = [
   {
     question: 'Who owns the source code and IP?',
     answer:
-      'You do — 100%. Full source code, designs, documentation and infrastructure access are handed over at project completion, with our work-for-hire terms stated clearly in the contract. There is no vendor lock-in with Indiway Softtech.',
+      'You do — 100%. Full source code, designs, documentation and infrastructure access are handed over at project completion, with our work-for-hire terms stated clearly in the contract. There is no vendor lock-in with indiWAY.',
   },
   {
     question: 'Do you provide support after launch?',
@@ -504,32 +491,37 @@ export const faqs = [
       'Yes. Every project includes a free warranty window for bug fixes, and most clients continue with an SLA-backed maintenance plan covering monitoring, security patches, backups and feature enhancements.',
   },
   {
-    question: 'Can you take over an existing project from another vendor?',
+    question: 'Can you customize or modernize our existing software?',
     answer:
-      'Absolutely. We start with a technical audit of your existing codebase and infrastructure, share a findings report with estimated costs, and then either improve the current system or propose a phased migration.',
+      'Absolutely. As a specialist in customized software, we start with a technical audit of your existing codebase and workflows, share a findings report with estimated costs, and then either enhance the current system or build a phased upgrade.',
   },
 ];
 
-// TODO: REPLACE WITH CLIENT DATA — Contact details, form options & office info
+// Official Visiting Card Contact details, form options & office info
 export const contact = {
+  contactPerson: CONTACT_PERSON,
   email: CONTACT_EMAIL,
   phone: CONTACT_PHONE,
+  salesPhone: SALES_PHONE,
+  website: WEBSITE_URL,
+  websiteDisplay: WEBSITE_DISPLAY,
   address: {
-    line1: 'Office 504, Amar Tech Park, Balewadi',
-    line2: 'Pune, Maharashtra 411045, India',
+    label: 'Head Office',
+    line1: 'A/75, Near Noble Hospital Parking, Premdan Chowk',
+    line2: 'Savedi, Ahilyanagar - 414003',
   },
+  branches: ['Pune', 'Ch. Sambhajinagar'],
+  branchesDisplay: 'Pune | Ch. Sambhajinagar',
   hours: [
-    { days: 'Monday – Friday', time: '9:30 AM – 6:30 PM IST' },
-    { days: 'Saturday', time: '10:00 AM – 2:00 PM IST' },
+    { days: 'Monday – Saturday', time: '9:30 AM – 6:30 PM IST' },
     { days: 'Sunday', time: 'Closed' },
   ],
   serviceOptions: [
-    'Custom Web Application Development',
-    'Mobile App Development (iOS & Android)',
-    'Enterprise ERP & CRM Solutions',
-    'E-Commerce Platform Development',
-    'UI/UX Product Design',
-    'Cloud DevOps & Digital Growth',
+    'Software Development',
+    'Website Development',
+    'Web / Mobile Application',
+    'Customized Software',
+    'Specialist in Customized Software',
     'Not sure yet — need a consultation',
   ],
   budgetOptions: [
@@ -541,7 +533,7 @@ export const contact = {
   ],
 };
 
-// TODO: REPLACE WITH CLIENT DATA — Footer quick links
+// Footer quick links
 export const footerLinks = {
   quickLinks: [
     { label: 'Home', path: '/' },

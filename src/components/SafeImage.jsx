@@ -2,22 +2,21 @@ import { useState } from 'react';
 
 // Renders an image with a graceful fallback so a broken URL never appears
 // on the page. Shows a skeleton while loading and a branded placeholder on error.
-export default function SafeImage({ src, alt = '', className = '', fallbackLabel = 'Indiway Softtech' }) {
+export default function SafeImage({ src, alt = '', className = '', fallbackLabel = 'indiWAY' }) {
   const [status, setStatus] = useState('loading'); // 'loading' | 'ok' | 'error'
 
   return (
-    <div className={`relative overflow-hidden bg-slate-100 ${className}`}>
+    <div className={`relative overflow-hidden bg-surface-pearl ${className}`}>
       {status !== 'ok' && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-100 via-slate-50 to-orange-50" />
+        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-surface-pearl via-surface-white to-brand-coral-light" />
       )}
       {status === 'error' ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-orange-50 to-emerald-50">
-          <svg viewBox="0 0 40 40" fill="none" className="h-10 w-10 opacity-60" aria-hidden="true">
-            <rect x="2" y="2" width="16" height="36" rx="4" fill="#F97316" />
-            <rect x="22" y="2" width="16" height="16" rx="4" fill="#10B981" />
-            <rect x="22" y="22" width="16" height="16" rx="8" fill="#10B981" opacity="0.55" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand-coral-light via-surface-white to-brand-green-light">
+          <svg viewBox="0 0 44 40" fill="none" className="h-10 w-11 opacity-75" aria-hidden="true">
+            <path d="M4 22C9 10 21 4 38 7C27 9.5 18 15 11.5 23.5C9 26.5 5 25.5 4 22Z" fill="#D8533E" />
+            <path d="M6 29.5C15 24 27 20.5 40 21.5C30 26.5 19.5 32.5 9.5 34.5C5.5 35.2 3.5 31.2 6 29.5Z" fill="#238B51" />
           </svg>
-          <span className="text-xs font-medium text-slate-500">{fallbackLabel}</span>
+          <span className="text-xs font-medium text-surface-charcoal/70">{fallbackLabel}</span>
         </div>
       ) : (
         <img

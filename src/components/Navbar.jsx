@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, Briefcase, ChevronRight, Home, Layers, Mail, Phone, Users } from 'lucide-react';
+import { ArrowRight, Briefcase, ChevronRight, Globe, Home, Layers, Mail, Phone, Users } from 'lucide-react';
 import Logo from './Logo';
 import { contact, navLinks } from '../data/siteData';
 
@@ -55,18 +55,18 @@ export default function Navbar() {
 
   const linkClasses = ({ isActive }) =>
     `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-      isActive ? 'text-orange-600' : 'text-slate-600 hover:text-slate-900'
+      isActive ? 'font-semibold text-brand-coral' : 'text-surface-charcoal/80 hover:text-brand-coral'
     }`;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[60] border-b border-slate-200/70 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-[60] border-b border-surface-border/80 transition-all duration-300 ${
           open
-            ? 'bg-white shadow-sm shadow-slate-900/5'
+            ? 'bg-surface-white shadow-sm shadow-slate-900/5'
             : scrolled
-              ? 'bg-white/95 shadow-sm shadow-slate-900/5 backdrop-blur-lg'
-              : 'bg-white/85 backdrop-blur-md'
+              ? 'bg-surface-white/95 shadow-sm shadow-slate-900/5 backdrop-blur-lg'
+              : 'bg-surface-white/90 backdrop-blur-md'
         }`}
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main">
@@ -79,7 +79,7 @@ export default function Navbar() {
                   <>
                     {link.label}
                     <span
-                      className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-emerald-500 transition-opacity duration-200 ${
+                      className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-brand-coral via-brand-steel to-brand-green transition-opacity duration-200 ${
                         isActive ? 'opacity-100' : 'opacity-0'
                       }`}
                     />
@@ -92,7 +92,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className="hidden items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-orange-500/30 transition-all duration-200 hover:bg-orange-600 hover:shadow-md hover:shadow-orange-500/30 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-xl bg-brand-coral px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-coral/30 transition-all duration-200 hover:bg-brand-coral-hover hover:shadow-md hover:shadow-brand-coral/35 sm:inline-flex"
             >
               Get a Free Quote
               <ArrowRight className="h-4 w-4" />
@@ -102,8 +102,8 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 lg:hidden ${
                 open
-                  ? 'border-orange-200 bg-orange-50 text-orange-600 shadow-sm shadow-orange-500/10'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-orange-200 hover:bg-orange-50/50 hover:text-orange-600'
+                  ? 'border-brand-coral/30 bg-brand-coral-light text-brand-coral shadow-sm shadow-brand-coral/10'
+                  : 'border-surface-border bg-surface-white text-surface-charcoal hover:border-brand-coral/40 hover:bg-brand-coral-light/60 hover:text-brand-coral'
               }`}
               aria-expanded={open}
               aria-controls="mobile-nav-drawer"
@@ -131,7 +131,7 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile slide-out drawer (rendered outside <header> so backdrop-blur doesn't clip fixed height) */}
+      {/* Mobile slide-out drawer (outside <header> so backdrop-blur doesn't clip fixed height) */}
       <div
         id="mobile-nav-drawer"
         role="dialog"
@@ -144,7 +144,7 @@ export default function Navbar() {
       >
         {/* Backdrop */}
         <div
-          className={`absolute inset-0 bg-slate-950/55 backdrop-blur-sm transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-surface-charcoal/55 backdrop-blur-sm transition-opacity duration-300 ${
             open ? 'opacity-100' : 'opacity-0'
           }`}
           onClick={() => setOpen(false)}
@@ -152,22 +152,22 @@ export default function Navbar() {
 
         {/* Drawer panel */}
         <div
-          className={`relative ml-auto flex h-full w-80 max-w-[86vw] flex-col overflow-hidden border-l border-slate-200 bg-white shadow-2xl shadow-slate-950/25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative ml-auto flex h-full w-80 max-w-[86vw] flex-col overflow-hidden border-l border-surface-border bg-surface-white shadow-2xl shadow-slate-950/25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             open ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          {/* Brand gradient top accent */}
-          <div className="h-1 w-full shrink-0 bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-500" />
+          {/* Visiting card tri-color top accent */}
+          <div className="h-1 w-full shrink-0 bg-gradient-to-r from-brand-coral via-brand-steel to-brand-green" />
 
-          {/* Subtle ambient glow that preserves high-contrast white surface */}
-          <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-orange-500/[0.06] blur-2xl" />
-          <div className="pointer-events-none absolute -left-16 bottom-12 h-44 w-44 rounded-full bg-emerald-500/[0.06] blur-2xl" />
+          {/* Subtle ambient corner glows */}
+          <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-brand-coral/[0.06] blur-2xl" />
+          <div className="pointer-events-none absolute -left-16 bottom-12 h-44 w-44 rounded-full bg-brand-green/[0.06] blur-2xl" />
 
           <div className="relative flex flex-1 flex-col justify-between overflow-y-auto px-4 py-5">
             <div>
               <div className="mb-3 flex items-center justify-between px-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-orange-600">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-brand-green-light px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-green">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-coral" />
                   Navigation
                 </span>
               </div>
@@ -186,8 +186,8 @@ export default function Navbar() {
                           open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                         } ${
                           isActive
-                            ? 'border-orange-200/80 bg-gradient-to-r from-orange-50 to-emerald-50/40 font-semibold text-orange-600 shadow-sm shadow-orange-500/5'
-                            : 'border-transparent text-slate-800 hover:border-slate-200/80 hover:bg-slate-50 hover:text-orange-600'
+                            ? 'border-brand-coral/30 bg-brand-coral-light font-semibold text-brand-coral shadow-sm shadow-brand-coral/5'
+                            : 'border-transparent text-surface-charcoal hover:border-surface-border hover:bg-surface-pearl hover:text-brand-coral'
                         }`
                       }
                     >
@@ -197,8 +197,8 @@ export default function Navbar() {
                             <span
                               className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200 ${
                                 isActive
-                                  ? 'bg-gradient-to-br from-orange-500 to-emerald-500 text-white shadow-sm shadow-orange-500/25'
-                                  : 'bg-slate-100 text-slate-600 group-hover:bg-orange-100 group-hover:text-orange-600'
+                                  ? 'bg-brand-coral text-white shadow-sm shadow-brand-coral/25'
+                                  : 'bg-brand-steel-light text-brand-steel group-hover:bg-brand-coral-light group-hover:text-brand-coral'
                               }`}
                             >
                               <NavIcon className="h-4 w-4" />
@@ -208,8 +208,8 @@ export default function Navbar() {
                           <ChevronRight
                             className={`h-4 w-4 transition-transform duration-200 ${
                               isActive
-                                ? 'text-orange-500'
-                                : 'text-slate-400 group-hover:translate-x-0.5 group-hover:text-orange-500'
+                                ? 'text-brand-coral'
+                                : 'text-surface-charcoal/40 group-hover:translate-x-0.5 group-hover:text-brand-coral'
                             }`}
                           />
                         </>
@@ -228,7 +228,7 @@ export default function Navbar() {
                 <Link
                   to="/contact"
                   tabIndex={open ? 0 : -1}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition-all duration-200 hover:from-orange-600 hover:to-orange-700 hover:shadow-xl hover:shadow-orange-500/30 active:scale-[0.99]"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-coral px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-coral/25 transition-all duration-200 hover:bg-brand-coral-hover hover:shadow-xl hover:shadow-brand-coral/30 active:scale-[0.99]"
                 >
                   Get a Free Quote
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -239,27 +239,45 @@ export default function Navbar() {
             {/* Quick contact card at drawer bottom */}
             <div
               style={{ transitionDelay: open ? `${navLinks.length * 45 + 130}ms` : '0ms' }}
-              className={`mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/90 p-3.5 transition-all duration-300 ${
+              className={`mt-6 rounded-2xl border border-surface-border bg-surface-pearl p-3.5 transition-all duration-300 ${
                 open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
               }`}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Quick Connect</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-steel">Quick Connect</p>
               <div className="mt-2.5 flex flex-col gap-2 text-xs">
                 <a
                   href={`tel:${contact.phone.replace(/\s/g, '')}`}
                   tabIndex={open ? 0 : -1}
-                  className="inline-flex items-center gap-2 font-medium text-slate-700 transition-colors hover:text-orange-600"
+                  className="inline-flex items-center gap-2 font-medium text-surface-charcoal transition-colors hover:text-brand-coral"
                 >
-                  <Phone className="h-3.5 w-3.5 text-emerald-500" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-brand-green" />
                   {contact.phone}
+                </a>
+                <a
+                  href={`tel:${contact.salesPhone.replace(/\s/g, '')}`}
+                  tabIndex={open ? 0 : -1}
+                  className="inline-flex items-center gap-2 font-medium text-surface-charcoal transition-colors hover:text-brand-coral"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-brand-green" />
+                  Sales: {contact.salesPhone}
                 </a>
                 <a
                   href={`mailto:${contact.email}`}
                   tabIndex={open ? 0 : -1}
-                  className="inline-flex items-center gap-2 truncate font-medium text-slate-700 transition-colors hover:text-orange-600"
+                  className="inline-flex items-center gap-2 truncate font-medium text-surface-charcoal transition-colors hover:text-brand-coral"
                 >
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-orange-500" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-brand-coral" />
                   <span className="truncate">{contact.email}</span>
+                </a>
+                <a
+                  href={contact.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={open ? 0 : -1}
+                  className="inline-flex items-center gap-2 truncate font-medium text-brand-steel transition-colors hover:text-brand-steel-hover"
+                >
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-brand-steel" />
+                  <span className="truncate">{contact.websiteDisplay}</span>
                 </a>
               </div>
             </div>
